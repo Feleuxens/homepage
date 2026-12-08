@@ -1,16 +1,16 @@
 export interface Album {
-    name: string;
+    title: string;
     url: string;
-    image_count: number;
-    cover: string;
+    photo_count: number;
+    cover: { url: string };
     when: string;
     date?: string;
 }
 
 const ENDPOINT =
-    process.env.CHEVERETO_ALBUMS_URL ??
-    import.meta.env.CHEVERETO_ALBUMS_URL ??
-    "https://photo.feleuxens.de/latestalbums";
+    process.env.LEAFSHUTTER_ALBUMS_URL ??
+    import.meta.env.LEAFSHUTTER_ALBUMS_URL ??
+    "https://photo.feleuxens.de/api/v1/feeds/albums?limit=6";
 const TTL = 5 * 60 * 1000;  // 5 minutes
 const TIMEOUT = 4000;  // 4s
 
@@ -27,8 +27,9 @@ async function fetchAlbums(): Promise<Album[]> {
         // normalize cover scheme to https
         return list.map((a) => ({
             ...a,
-            cover: (a.cover || "").replace(/^http:\/\//, "https://"),
-            name: (a.name || "").replace("amp;", ""),
+            cover: {url: (a.cover?.url || "").replace(/^http:\/\//, "https://")},
+            title: (a.title || "").replace("amp;", ""),
+            date: a.date?.split("-").reverse().join("."),
         }));
     } finally {
         clearTimeout(timer);
