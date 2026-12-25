@@ -12,14 +12,14 @@
   "dependencies": {
     "@astrojs/check": "0.9.12",
     "@astrojs/node": "11.2.2",
-    "@fontsource-variable/playfair-display": "5.3.1",
-    "@fontsource-variable/roboto": "5.3.1",
+    "@fontsource-variable/playfair-display": "6.0.0",
+    "@fontsource-variable/roboto": "6.0.0",
     "altcha": "3.9.2",
     "altcha-lib": "2.10.0",
     "astro": "7.5.3",
     "chokidar": "6.0.1",
-    "exifreader": "4.58.0",
-    "nodemailer": "11.2.0",
+    "exifreader": "4.59.0",
+    "nodemailer": "11.2.1",
     "sharp": "0.35.6"
   },
   "devDependencies": {
